@@ -25,7 +25,6 @@ WORKERS = [
     "orchestrator",
     "audit_pipeline",
     "opencode_executor",
-    "sonar_worker",
     "snyk_worker",
     "datadog_worker",
     "test_worker",

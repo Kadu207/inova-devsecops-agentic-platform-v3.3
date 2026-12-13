@@ -17,7 +17,7 @@ dev:
 	docker compose up -d --build
 
 workers:
-	docker compose up -d --build orchestrator audit-worker opencode-worker sonar-worker snyk-worker datadog-worker test-worker build-worker review-worker release-worker notification-worker
+	docker compose up -d --build orchestrator audit-worker opencode-worker snyk-worker datadog-worker test-worker build-worker review-worker release-worker notification-worker
 
 down:
 	docker compose down

@@ -11,9 +11,7 @@ on:
         options:
           - full-devsecops
           - orchestrate-audit
-  workflow_run:
-    workflows: [sonarcloud]
-    types: [completed]
+  push:
     branches: [main]
 
 concurrency:
@@ -25,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     if: |
       github.event_name == 'workflow_dispatch'
-      || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+      || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     steps:
       - name: Skip when secrets missing
         id: check
@@ -62,7 +60,6 @@ jobs:
                   next_tasks: [
                     "task.audit.requested",
                     "task.opencode.requested",
-                    "task.sonar.requested",
                     "task.snyk.requested",
                     "task.datadog.requested",
                     "task.test.requested",

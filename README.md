@@ -26,12 +26,12 @@ make publish-orchestrate
 
 - NATS JetStream: mensageria e streams duráveis
 - PostgreSQL: multi-tenant, audit log (`worker_audit_log`) e DLQ (`dead_letter_events`)
-- Workers: orquestração (`task.orchestrate.requested`), auditoria, OpenCode, Sonar, Snyk, Datadog, testes, build, revisão, release e notificações
+- Workers: orquestração (`task.orchestrate.requested`), auditoria, OpenCode, Snyk, Datadog, testes, build, revisão, release e notificações
 
 ## Modos de worker
 
 - **stub** (padrão local): resposta simulada sem credenciais
-- **integrated**: Sonar/Snyk/Datadog/OpenRouter quando tokens existirem no `.env`
+- **integrated**: Snyk/Datadog/OpenRouter quando tokens existirem no `.env`
 
 ## Cursor
 

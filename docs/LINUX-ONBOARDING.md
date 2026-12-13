@@ -57,7 +57,6 @@ rsync -av ~/.cursor/ novo-linux:~/.cursor/   # ou via git private repo
 
 Para modo integrado (não stub):
 - `OPENROUTER_API_KEY`
-- `SONAR_HOST_URL` + `SONAR_TOKEN`
 - `SNYK_TOKEN`
 - `DATADOG_API_KEY`
 

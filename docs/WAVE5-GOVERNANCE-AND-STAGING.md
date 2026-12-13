@@ -144,6 +144,6 @@ Runbook: `docs/runbooks/vps-deploy.md`
 
 ## Onda 6 (sugestão)
 
-- Modo **integrated** em staging com tokens reais (Sonar/Snyk/Datadog)
+- Modo **integrated** em staging com tokens reais (Snyk/Datadog)
 - Observabilidade: export audit log → Datadog/Grafana
 - Required checks como merge gate após upgrade GitHub Pro

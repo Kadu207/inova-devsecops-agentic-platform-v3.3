@@ -86,10 +86,6 @@ services:
     <<: *worker_base
     command: ["python", "-m", "workers.opencode_executor.main"]
 
-  sonar-worker:
-    <<: *worker_base
-    command: ["python", "-m", "workers.sonar_worker.main"]
-
   snyk-worker:
     <<: *worker_base
     command: ["python", "-m", "workers.snyk_worker.main"]

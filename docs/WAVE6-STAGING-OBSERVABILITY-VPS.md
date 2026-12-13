@@ -1,10 +1,10 @@
 # Onda 6 — Staging integrated, observabilidade e VPS
 
-## 1) Staging integrated (Sonar / Snyk / Datadog)
+## 1) Staging integrated (Snyk / Datadog)
 
 ```powershell
 copy .env.staging.example .env.staging
-# Preencha SONAR_TOKEN, SNYK_TOKEN, DATADOG_API_KEY
+# Preencha SNYK_TOKEN, DATADOG_API_KEY
 powershell -ExecutionPolicy Bypass -File scripts/validate_tokens.ps1
 docker compose --env-file .env.staging --profile staging up -d --build
 ```
@@ -51,7 +51,7 @@ Datadog e a fonte primaria nesta onda. Para Grafana self-hosted:
 
 Consultas uteis no Datadog Logs:
 ```
-service:inova-devsecops-agentic-platform @attributes.worker:sonar_worker
+service:inova-devsecops-agentic-platform @attributes.worker:snyk_worker
 @attributes.correlation_id:e2e-full-*
 ```
 

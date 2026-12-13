@@ -25,7 +25,7 @@ bash scripts/e2e_full_pipeline.sh
 ## Critério de sucesso
 
 - >= 11 workers distintos com `status = completed` no `worker_audit_log`
-- Inclui: orchestrator, audit_pipeline, opencode_executor, sonar_worker, snyk_worker, datadog_worker, test_worker, build_worker, review_worker, release_worker, notification_worker
+- Inclui: orchestrator, audit_pipeline, opencode_executor, snyk_worker, datadog_worker, test_worker, build_worker, review_worker, release_worker, notification_worker
 
 ## Verificar manualmente
 

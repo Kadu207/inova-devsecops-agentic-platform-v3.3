@@ -42,8 +42,8 @@ def test_export_audit_entry_posts_to_datadog(monkeypatch):
 
     with patch("runtime.observability.datadog.httpx.Client", return_value=mock_cm):
         export_audit_entry(
-            worker="sonar_worker",
-            event_type="task.sonar.requested",
+            worker="snyk_worker",
+            event_type="task.snyk.requested",
             tenant_id="t1",
             project="p1",
             correlation_id="c1",

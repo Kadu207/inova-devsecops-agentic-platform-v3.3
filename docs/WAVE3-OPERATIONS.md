@@ -30,7 +30,6 @@ Configure no `.env`:
 | Variável | Worker |
 |----------|--------|
 | `OPENROUTER_API_KEY` | opencode_executor |
-| `SONAR_HOST_URL`, `SONAR_TOKEN` | sonar_worker |
 | `SNYK_TOKEN` | snyk_worker |
 | `DATADOG_API_KEY` | datadog_worker |
 

@@ -2,7 +2,6 @@ param(
   [string]$EnvFile = "",
   [switch]$StrictIntegrated,
   [switch]$SkipDatadog,
-  [switch]$SkipSonar,
   [switch]$SkipSnyk
 )
 
@@ -88,35 +87,6 @@ function Test-DatadogToken {
   }
 }
 
-function Test-SonarToken {
-  param([string]$HostUrl, [string]$Token)
-  if (-not $Token) {
-    return @{ ok = $false; detail = "SONAR_TOKEN vazio" }
-  }
-  if (-not $HostUrl) {
-    return @{ ok = $false; detail = "SONAR_HOST_URL vazio" }
-  }
-  $base = $HostUrl.Trim().TrimEnd("/")
-  $pair = "${Token}:"
-  $b64 = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes($pair))
-  $headers = @{ Authorization = "Basic $b64" }
-  try {
-    $prev = $ErrorActionPreference
-    $ErrorActionPreference = "Continue"
-    $resp = Invoke-RestMethod -Uri "$base/api/authentication/validate" -Headers $headers -Method Get
-    $ErrorActionPreference = $prev
-    if ($resp.valid -eq $true) {
-      return @{ ok = $true; detail = "valid em $base" }
-    }
-    return @{ ok = $false; detail = "token rejeitado por $base (valid=false)" }
-  } catch {
-    return @{
-      ok     = $false
-      detail = "falha em ${base}: token invalido ou URL errada. Gere em SonarCloud > My Account > Security."
-    }
-  }
-}
-
 function Test-SnykToken {
   param([string]$Token)
   if (-not $Token) {
@@ -164,18 +134,6 @@ if (-not $SkipDatadog) {
     $results += [pscustomobject]@{ Service = "Datadog"; Ok = $r.ok; Detail = $r.detail }
   } else {
     Write-Host "[SKIP] Datadog (nao exigido para mode=$mode observability=$obs)"
-  }
-}
-
-if (-not $SkipSonar) {
-  if ($mode -eq "integrated") {
-    $r = Test-SonarToken -HostUrl $vars["SONAR_HOST_URL"] -Token $vars["SONAR_TOKEN"]
-    $icon = if ($r.ok) { "OK" } else { "FAIL" }
-    Write-Host "[$icon] Sonar ($($vars['SONAR_HOST_URL'])) - $($r.detail)"
-    if (-not $r.ok) { $failures++ }
-    $results += [pscustomobject]@{ Service = "Sonar"; Ok = $r.ok; Detail = $r.detail }
-  } else {
-    Write-Host "[SKIP] Sonar (WORKER_ADAPTER_MODE=$mode)"
   }
 }
 

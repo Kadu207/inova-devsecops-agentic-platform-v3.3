@@ -27,7 +27,7 @@ Guia operacional para agentes Cursor neste repositorio event-driven.
 
 ## Modos de execucao
 - **stub**: sem credenciais externas (padrao local)
-- **integrated**: Sonar/Snyk/Datadog/OpenRouter quando tokens existirem no `.env`
+- **integrated**: Snyk/Datadog/OpenRouter quando tokens existirem no `.env`
 
 ## Skills Cursor
 - `.cursor/skills/event-audit/SKILL.md`

@@ -39,8 +39,6 @@ async def run_adapter(worker_name: str, event: EventEnvelope) -> Dict[str, Any]:
 
     if worker_name == "opencode_executor":
         return await _opencode_adapter(event)
-    if worker_name == "sonar_worker":
-        return await _sonar_adapter(event)
     if worker_name == "snyk_worker":
         return await _snyk_adapter(event)
     if worker_name == "datadog_worker":
@@ -89,51 +87,6 @@ async def _opencode_adapter(event: EventEnvelope) -> Dict[str, Any]:
             "provider": "openrouter",
             "model": settings.openrouter_model,
             "summary": content[:2000],
-        }
-
-
-async def _sonar_adapter(event: EventEnvelope) -> Dict[str, Any]:
-    if not settings.sonar_token or not settings.sonar_host_url:
-        if settings.worker_adapter_mode.lower() == "integrated":
-            raise RuntimeError(
-                "SONAR_HOST_URL e SONAR_TOKEN obrigatorios em modo integrated."
-            )
-        return {
-            "mode": "stub",
-            "provider": "sonarqube",
-            "note": "Configure SONAR_HOST_URL e SONAR_TOKEN.",
-        }
-    project_key = event.payload.get("project_key") or event.project
-    base_url = settings.sonar_host_url.rstrip("/")
-    async with httpx.AsyncClient(timeout=30.0) as client:
-        response = await client.get(
-            f"{base_url}/api/qualitygates/project_status",
-            params={"projectKey": project_key},
-            auth=(settings.sonar_token, ""),
-        )
-        if response.status_code == 404:
-            validate = await client.get(
-                f"{base_url}/api/authentication/validate",
-                auth=(settings.sonar_token, ""),
-            )
-            validate.raise_for_status()
-            return {
-                "mode": "integrated",
-                "provider": "sonarqube",
-                "project_key": project_key,
-                "quality_gate": "UNKNOWN",
-                "passed": False,
-                "note": f"Projeto '{project_key}' nao encontrado; token Sonar valido.",
-            }
-        response.raise_for_status()
-        data = response.json()
-        status = data.get("projectStatus", {}).get("status", "UNKNOWN")
-        return {
-            "mode": "integrated",
-            "provider": "sonarqube",
-            "project_key": project_key,
-            "quality_gate": status,
-            "passed": status == "OK",
         }
 
 
