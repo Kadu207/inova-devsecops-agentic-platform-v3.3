@@ -6,7 +6,7 @@
 |--------|--------|
 | **Local (Docker)** | Desenvolvimento e E2E; webhook em `127.0.0.1:8787` — inacessivel da internet |
 | **Dominio (Cloudflare)** | Nome estavel (`staging.seudominio.com`), DNS, opcional WAF/DDoS |
-| **VPS (Hetzner)** | Stack 24/7; recebe webhooks de GitHub/Sonar/ferramentas externas |
+| **VPS (Hetzner)** | Stack 24/7; recebe webhooks de GitHub/ferramentas externas |
 | **Caddy (no VPS)** | TLS automatico (Let's Encrypt) e reverse proxy para `webhook-ingress` |
 
 Sem VPS/dominio publico, integracoes externas nao conseguem chamar `POST /webhook/publish`.

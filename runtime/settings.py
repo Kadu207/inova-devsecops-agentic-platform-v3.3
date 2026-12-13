@@ -17,8 +17,6 @@ class Settings(BaseSettings):
     opencode_container: str = "opencode"
     datadog_api_key: str = ""
     datadog_site: str = "datadoghq.com"
-    sonar_host_url: str = ""
-    sonar_token: str = ""
     snyk_token: str = ""
     webhook_secret: str = ""
     webhook_listen_host: str = "127.0.0.1"

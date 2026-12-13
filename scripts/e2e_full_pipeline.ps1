@@ -30,7 +30,7 @@ for ($i = 0; $i -lt 60; $i++) {
 }
 
 Write-Host "==> Aguardando workers principais..."
-$required = @("orchestrator", "audit-worker", "sonar-worker", "snyk-worker", "datadog-worker")
+$required = @("orchestrator", "audit-worker", "snyk-worker", "datadog-worker")
 for ($i = 0; $i -lt 45; $i++) {
   $allUp = $true
   foreach ($svc in $required) {
@@ -83,7 +83,7 @@ Write-Host "Workers completed distintos: $completedWorkers (minimo $MinCompleted
 
 if ([int]$completedWorkers -lt $MinCompletedWorkers) {
   Write-Host "E2E FULL PIPELINE FAILED"
-  Invoke-Compose @("logs", "orchestrator", "sonar-worker", "snyk-worker", "datadog-worker", "--tail=50")
+  Invoke-Compose @("logs", "orchestrator", "snyk-worker", "datadog-worker", "--tail=50")
   exit 1
 }
 

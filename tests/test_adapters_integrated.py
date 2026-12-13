@@ -25,28 +25,6 @@ def _json_response(payload: dict):
 
 
 @pytest.mark.asyncio
-async def test_sonar_integrated_with_mock():
-    event = EventEnvelope(
-        type="task.sonar.requested",
-        tenant_id="inova-ti",
-        project="demo-app",
-        payload={"project_key": "demo-key"},
-    )
-    with patch("workers.common.adapters.settings") as mock_settings:
-        mock_settings.sonar_token = "secret"
-        mock_settings.sonar_host_url = "https://sonar.example.com"
-        with patch("workers.common.adapters.httpx.AsyncClient") as client_cls:
-            client_cls.return_value = _mock_http_client(
-                get_response=_json_response({"projectStatus": {"status": "OK"}})
-            )
-            result = await run_adapter("sonar_worker", event)
-
-    assert result["mode"] == "integrated"
-    assert result["passed"] is True
-    assert result["quality_gate"] == "OK"
-
-
-@pytest.mark.asyncio
 async def test_snyk_integrated_with_mock():
     event = EventEnvelope(
         type="task.snyk.requested", tenant_id="inova-ti", project="demo"

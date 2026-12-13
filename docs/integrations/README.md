@@ -9,7 +9,7 @@ Campos do `EventEnvelope` usados pelos adapters:
 | Campo | Uso |
 |-------|-----|
 | `tenant_id` | Tags Datadog, contexto multi-tenant |
-| `project` | Chave Sonar default, identificação |
+| `project` | Chave do projeto, identificação |
 | `correlation_id` | Rastreio ponta a ponta |
 | `payload` | Parâmetros específicos por worker (abaixo) |
 
@@ -27,20 +27,6 @@ Campos do `EventEnvelope` usados pelos adapters:
 
 **Saída stub:** `{ mode, provider, note }`  
 **Saída integrated:** `{ mode, provider, model, summary }` (summary truncado em 2000 chars)
-
----
-
-## SonarQube / sonar_worker
-
-**Subject:** `task.sonar.requested`  
-**Env:** `SONAR_HOST_URL`, `SONAR_TOKEN`
-
-| Payload key | Tipo | Descrição |
-|-------------|------|-----------|
-| `project_key` | string | Default: `event.project` |
-
-**API:** `GET /api/qualitygates/project_status?projectKey=...`  
-**Saída integrated:** `{ mode, provider, project_key, quality_gate, passed }`
 
 ---
 
@@ -91,8 +77,8 @@ Campos do `EventEnvelope` usados pelos adapters:
 ```bash
 make publish-orchestrate
 docker compose run --rm publisher python scripts/publish_event.py \
-  --subject task.sonar.requested \
-  --payload examples/events/sonar_requested.json
+  --subject task.snyk.requested \
+  --payload examples/events/snyk_requested.json
 ```
 
 Pipeline completo: `examples/events/orchestrate_full_devsecops.json`

@@ -57,7 +57,6 @@ if (-not $SkipCiCheck) {
 [void]$lines.Add("## 4) Integracoes externas")
 [void]$lines.Add("")
 [void]$lines.Add("- GitHub: workflow `trigger-vps-orchestrate` + secrets WEBHOOK_URL / WEBHOOK_SECRET")
-[void]$lines.Add("- SonarCloud: nao apontar webhook nativo; usar step pos-scan no CI ou GitHub Actions")
 [void]$lines.Add("")
 
 $lines | Set-Content -Path $reportPath -Encoding UTF8

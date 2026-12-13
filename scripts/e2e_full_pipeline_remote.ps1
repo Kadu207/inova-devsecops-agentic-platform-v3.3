@@ -67,7 +67,7 @@ Write-Host "Workers completed distintos: $completedWorkers (minimo $MinCompleted
 
 if ([int]$completedWorkers -lt $MinCompletedWorkers) {
   Write-Host "E2E FULL PIPELINE REMOTO FAILED"
-  ssh @sshArgs $sshTarget "cd $RemotePath && docker compose --env-file .env.staging logs orchestrator sonar-worker snyk-worker datadog-worker --tail=40"
+  ssh @sshArgs $sshTarget "cd $RemotePath && docker compose --env-file .env.staging logs orchestrator snyk-worker datadog-worker --tail=40"
   exit 1
 }
 

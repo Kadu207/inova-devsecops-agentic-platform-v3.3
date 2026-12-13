@@ -50,13 +50,6 @@ else
 fi
 
 if [[ "$MODE" == "integrated" ]]; then
-  if curl -sf -u "${SONAR_TOKEN:-}:" "${SONAR_HOST_URL%/}/api/authentication/validate" | grep -q '"valid":true'; then
-    echo "[OK] Sonar ($SONAR_HOST_URL)"
-  else
-    echo "[FAIL] Sonar - token ou URL invalidos"
-    FAIL=$((FAIL + 1))
-  fi
-
   if curl -sf -H "Authorization: token ${SNYK_TOKEN:-}" \
     "https://api.snyk.io/v1/user/me" >/dev/null; then
     echo "[OK] Snyk"
@@ -65,7 +58,7 @@ if [[ "$MODE" == "integrated" ]]; then
     FAIL=$((FAIL + 1))
   fi
 else
-  echo "[SKIP] Sonar/Snyk (mode=$MODE)"
+  echo "[SKIP] Snyk (mode=$MODE)"
 fi
 
 echo ""

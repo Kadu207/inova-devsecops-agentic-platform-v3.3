@@ -7,7 +7,6 @@
     "next_tasks": [
       "task.audit.requested",
       "task.opencode.requested",
-      "task.sonar.requested",
       "task.snyk.requested",
       "task.datadog.requested",
       "task.test.requested",

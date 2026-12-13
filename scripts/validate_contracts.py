@@ -41,7 +41,6 @@ def validate_examples() -> list[str]:
         "review_requested.json": "task.review.requested",
         "release_requested.json": "task.release.requested",
         "notification_requested.json": "task.notification.requested",
-        "sonar_requested.json": "task.sonar.requested",
         "snyk_requested.json": "task.snyk.requested",
         "datadog_requested.json": "task.datadog.requested",
     }

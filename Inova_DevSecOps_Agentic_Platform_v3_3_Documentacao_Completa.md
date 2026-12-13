@@ -11,7 +11,6 @@ Cursor ou GitHub Actions publica um evento, o Orchestrator roteia, workers espec
 - orchestrator
 - audit-pipeline
 - opencode-executor
-- sonar-worker
 - snyk-worker
 - datadog-worker
 - test-worker
@@ -90,7 +89,6 @@ SAST, DAST, secret scan, container scan, dependency scan, branch protection, lea
 - orchestrator
 - audit_pipeline
 - opencode_executor
-- sonar_worker
 - snyk_worker
 - datadog_worker
 - test_worker
@@ -153,7 +151,5 @@ SAST, DAST, secret scan, container scan, dependency scan, branch protection, lea
 - task.review.requested.schema.json
 - task.snyk.completed.schema.json
 - task.snyk.requested.schema.json
-- task.sonar.completed.schema.json
-- task.sonar.requested.schema.json
 - task.test.completed.schema.json
 - task.test.requested.schema.json
